@@ -1,0 +1,81 @@
+[gd_scene load_steps=6 format=3 uid="uid://level03"]
+
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/HiddenPlatform.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/ui.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/level.gd" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/GoalFlag.tscn" id="5"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(400, 40)
+
+[sub_resource type="RectangleShape2D" id="2"]
+size = Vector2(400, 40)
+
+[node name="Level3" type="Node2D"]
+script = ExtResource("4")
+next_scene = "res://scenes/Level1.tscn"
+
+[node name="StartGround" type="StaticBody2D" parent="."]
+position = Vector2(-600, 230)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StartGround"]
+shape = SubResource("1")
+
+[node name="Visual" type="Polygon2D" parent="StartGround"]
+polygon = PackedVector2Array(-200, -20, 200, -20, 200, 20, -200, 20)
+color = Color(0.3, 0.3, 0.35, 1)
+
+[node name="GoalGround" type="StaticBody2D" parent="."]
+position = Vector2(800, 210)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GoalGround"]
+shape = SubResource("2")
+
+[node name="Visual" type="Polygon2D" parent="GoalGround"]
+polygon = PackedVector2Array(-200, -20, 200, -20, 200, 20, -200, 20)
+color = Color(0.3, 0.3, 0.35, 1)
+
+[node name="Player" parent="." instance=ExtResource("1")]
+position = Vector2(-800, 160)
+
+[node name="HP1" parent="." instance=ExtResource("2")]
+position = Vector2(-500, 80)
+
+[node name="HP2" parent="." instance=ExtResource("2")]
+position = Vector2(-250, 20)
+
+[node name="HP3" parent="." instance=ExtResource("2")]
+position = Vector2(0, -40)
+
+[node name="HP4" parent="." instance=ExtResource("2")]
+position = Vector2(250, -80)
+
+[node name="HP5" parent="." instance=ExtResource("2")]
+position = Vector2(450, -60)
+
+[node name="HP6" parent="." instance=ExtResource("2")]
+position = Vector2(650, -20)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+current = true
+
+[node name="UI" type="CanvasLayer" parent="."]
+script = ExtResource("3")
+
+[node name="Cooldown" type="ColorRect" parent="UI"]
+anchor_left = 0.02
+anchor_top = 0.02
+anchor_right = 0.32
+anchor_bottom = 0.06
+color = Color(0, 0, 0, 0.5)
+
+[node name="Fill" type="ColorRect" parent="UI/Cooldown"]
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.2, 0.8, 1, 0.9)
+
+[node name="Goal" parent="." instance=ExtResource("5")]
+position = Vector2(900, 130)
